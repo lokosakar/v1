@@ -1,0 +1,181 @@
+.skillsSection {
+  position: relative;
+  min-height: 100vh;
+  background-color: #000; /* Hitam total */
+  overflow: hidden;
+  padding: 120px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* === V5 ULTRA BACKGROUND SYSTEM === */
+.bgContainer {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+  overflow: hidden;
+}
+
+/* Wrapper yang muter pelan */
+.rotatingBg {
+  position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+  display: flex; justify-content: center; align-items: center;
+}
+
+/* Layer 1: VOLUMETRIC GOD RAYS (Kuncinya di sini!) */
+.godRays {
+  position: absolute; width: 100%; height: 100%;
+  /* Membuat sinar cahaya pake conic gradient */
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    var(--primary-color) 2deg, /* Sinar tipis */
+    transparent 5deg,
+    transparent 20deg,
+    var(--primary-color) 22deg,
+    transparent 25deg
+  );
+  opacity: 0.2; /* Transparan biar nge-blend */
+  filter: blur(80px); /* Blur parah biar jadi cahaya, bukan garis */
+  mix-blend-mode: screen; /* Biar nyala di atas hitam */
+}
+
+/* Layer 2: DENSE PARTICLE FLOW (Ribuan titik) */
+.particleFlow {
+  position: absolute; width: 100%; height: 100%;
+  /* Trik CSS buat bikin banyak titik tanpa banyak div */
+  background-image: 
+    radial-gradient(circle at center, var(--primary-color) 1px, transparent 1px),
+    radial-gradient(circle at center, #fff 1px, transparent 1px);
+  background-size: 40px 40px, 90px 90px; /* Ukuran pola beda biar random */
+  background-position: 0 0, 20px 20px;
+  opacity: 0.3;
+  animation: particleMove 20s linear infinite;
+}
+@keyframes particleMove { 0% { background-position: 0 0, 20px 20px; } 100% { background-position: 0 200px, 20px 220px; } }
+
+/* Layer 3: PLASMA FOG (Kabut Radioaktif) */
+.plasmaFog {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(circle at 50% 50%, rgba(204, 255, 0, 0.15), transparent 70%);
+  filter: blur(100px);
+  mix-blend-mode: screen;
+  opacity: 0.6;
+}
+
+/* Layer 4: VIGNETTE ULTRA (Fokus Tengah) */
+.vignetteUltra {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(circle at center, transparent 10%, #000 90%);
+  z-index: 1;
+}
+/* ========================================= */
+
+
+/* HUD OVERLAY */
+.hudOverlay {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 2; padding: 30px;
+}
+.hudTopLeft {
+  position: absolute; top: 30px; left: 30px;
+  color: var(--primary-color); font-family: monospace; font-size: 0.7rem;
+  display: flex; flex-direction: column; gap: 3px; opacity: 0.7; text-shadow: 0 0 5px var(--primary-color);
+}
+.hudLine { width: 80px; height: 2px; background: var(--primary-color); box-shadow: 0 0 10px var(--primary-color); margin-top: 5px; }
+
+/* HEADER (Lebih Glowing) */
+.header {
+  text-align: center; margin-bottom: 60px; position: relative; z-index: 5;
+}
+.badgeWrapper { position: relative; display: inline-block; margin-bottom: 15px; }
+.badgeGlow {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 120%; height: 150%; background: var(--primary-color); filter: blur(30px); opacity: 0.3;
+}
+.badge {
+  position: relative; display: inline-block; padding: 6px 18px; border-radius: 4px;
+  background: #000; border: 1px solid var(--primary-color);
+  color: var(--primary-color); font-size: 0.8rem; letter-spacing: 3px; font-weight: bold;
+}
+.title {
+  font-size: 4rem; font-weight: 900; color: #fff;
+  letter-spacing: 1px; line-height: 1; text-shadow: 0 0 20px rgba(204, 255, 0, 0.4);
+}
+
+/* 3D SCENE */
+.scene {
+  perspective: 1200px; width: 90%; max-width: 1300px; z-index: 10;
+}
+.wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 25px;
+  transform-style: preserve-3d; transform-origin: center center;
+}
+
+/* === SKILL CARD V5 (Lebih Solid & Kontras) === */
+.skillCard {
+  position: relative; height: 160px;
+  /* Background lebih gelap biar kontras sama background reaktor */
+  background: rgba(5, 5, 5, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px; overflow: hidden;
+  backdrop-filter: blur(20px);
+  cursor: pointer; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.skillCard:hover {
+  transform: translateZ(40px) scale(1.05);
+  background: rgba(10, 10, 10, 0.95); z-index: 10;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+}
+
+/* Flashlight Lebih Terang */
+.skillCard::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 10px; padding: 2px;
+  background: radial-gradient(
+    200px circle at var(--mouse-x) var(--mouse-y), 
+    var(--primary-color), transparent 70%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude; opacity: 1; z-index: 3; pointer-events: none;
+}
+.borderGlow {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+  background: radial-gradient(
+    400px circle at var(--mouse-x) var(--mouse-y),
+    rgba(204, 255, 0, 0.15), transparent 60%
+  );
+}
+
+/* CONTENT STYLE V5 */
+.cardContent {
+  position: relative; z-index: 2; padding: 20px; height: 100%;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.cardHeader { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.catBadge { font-size: 0.65rem; color: #777; font-family: monospace; letter-spacing: 1px; text-transform: uppercase; }
+
+/* Mini Tech Bar di atas */
+.techBarMini { width: 60px; height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
+.fillMini { height: 100%; background: var(--primary-color); box-shadow: 0 0 5px var(--primary-color); }
+
+.mainInfo { display: flex; align-items: center; gap: 15px; flex: 1; }
+.iconGlitch {
+  font-size: 2.5rem; color: #fff; opacity: 0.8; transition: all 0.3s;
+  filter: drop-shadow(0 0 5px rgba(204,255,0,0.3));
+}
+.skillCard:hover .iconGlitch {
+  opacity: 1; transform: scale(1.1) translateZ(10px); /* Iconnya ikut maju 3D */
+  color: var(--primary-color); filter: drop-shadow(0 0 15px var(--primary-color));
+}
+.name { font-size: 1.3rem; color: #fff; font-weight: 800; line-height: 1; }
+.levelNum { font-size: 0.7rem; font-family: monospace; color: var(--primary-color); text-align: right; font-weight: bold; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .title { font-size: 3rem; }
+  .wall { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+  .skillCard { height: 150px; }
+}

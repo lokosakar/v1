@@ -1,0 +1,42 @@
+/* Base styles biar nggak ganggu layout */
+.cursorDot,
+.cursorFollower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none; /* Wajib biar bisa klik elemen di belakangnya */
+  z-index: 9999;
+  border-radius: 50%;
+}
+
+/* 1. Titik Utama (Dot) */
+.cursorDot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--primary-color, #fff); /* Default putih kalau var ga ada */
+  mix-blend-mode: difference;
+}
+
+/* 2. Lingkaran Pengikut (Follower) */
+.cursorFollower {
+  width: 40px;
+  height: 40px;
+  background-color: transparent;
+  border: 1px solid var(--primary-color, #fff);
+  mix-blend-mode: difference;
+  transition: transform 0.1s ease; /* Tambahan transisi css dikit */
+}
+
+/* ========================================= */
+/* BAGIAN PENTING: FIX BIAR GAK MUNCUL DI HP */
+/* ========================================= */
+
+@media (hover: none) and (pointer: coarse) {
+  .cursorDot,
+  .cursorFollower {
+    display: none !important;
+    opacity: 0;
+    visibility: hidden;
+  }
+}

@@ -1,0 +1,199 @@
+.projectSection {
+  position: relative;
+  min-height: 100vh;
+  background-color: #000; /* Hitam total */
+  padding: 180px 0;
+  overflow: hidden;
+  color: #fff;
+}
+
+/* === V11 MASTERPIECE BACKGROUND SYSTEM === */
+.masterpieceBg {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none; overflow: hidden;
+  perspective: 1000px; /* Kunci buat efek 3D grid */
+}
+
+/* Layer 1: Infinite Perspective Grid (Lantai Gerak) */
+.bgGridMoving {
+  position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+  background-image: 
+    linear-gradient(rgba(204, 255, 0, 0.3) 1px, transparent 1px), /* Garis horizontal */
+    linear-gradient(90deg, rgba(204, 255, 0, 0.3) 1px, transparent 1px); /* Garis vertikal */
+  background-size: 100px 100px; /* Ukuran kotak grid */
+  transform: rotateX(80deg); /* Miringin ekstrim biar jadi lantai */
+  opacity: 0.3;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 30%, black 70%, transparent 100%); /* Fade depan belakang */
+  animation: gridMoveInfinite 10s linear infinite;
+}
+@keyframes gridMoveInfinite {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100px; } /* Gerak ke bawah terus menerus */
+}
+
+/* Layer 2: Vertical Data Rain (Hujan Matrix Neon) */
+.bgVerticalRain {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(204, 255, 0, 0.1) 10%, /* Garis pendek */
+    transparent 20%,
+    transparent 40%,
+    rgba(255, 255, 255, 0.05) 50%, /* Garis putih tipis */
+    transparent 60%
+  );
+  background-size: 100% 200px; /* Tinggi pola repeating */
+  opacity: 0.4;
+  animation: rainFall 2s linear infinite; /* Jatuh cepet */
+}
+@keyframes rainFall { 0% { background-position: 0 0; } 100% { background-position: 0 200px; } }
+
+/* Layer 3: Horizontal Warp Streaks (Kilatan Samping) */
+.bgHorizontalStreaks {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0%, transparent 45%,
+    rgba(255, 255, 255, 0.2) 50%, /* Kilatan putih */
+    transparent 55%, transparent 100%
+  );
+  background-size: 300% 100%; /* Lebar banget */
+  opacity: 0.3;
+  transform: skewX(-30deg); /* Miringin */
+  animation: streakMove 5s linear infinite;
+}
+@keyframes streakMove { 0% { background-position: 0 0; } 100% { background-position: 300% 0; } }
+
+/* Layer 4: Dense Floating Particles (Debu Digital Padat) */
+.bgParticlesDense {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  /* Tumpuk 2 layer dot pattern beda ukuran & kecepatan */
+  background-image: 
+    radial-gradient(circle, var(--primary-color) 1px, transparent 1px),
+    radial-gradient(circle, #fff 1px, transparent 1px);
+  background-size: 60px 60px, 130px 130px;
+  opacity: 0.3;
+  animation: particleDrift 30s linear infinite;
+}
+@keyframes particleDrift { 
+  0% { background-position: 0 0, 0 0; } 
+  100% { background-position: 100px 50px, -50px 100px; } 
+}
+
+/* Layer 5: Central Energy Pulse (Inti Cahaya) */
+.bgCentralPulse {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 100vw; height: 100vw;
+  background: radial-gradient(circle, rgba(204, 255, 0, 0.15) 0%, transparent 60%);
+  filter: blur(80px);
+  animation: pulseCore 4s ease-in-out infinite alternate;
+}
+@keyframes pulseCore { 0% { opacity: 0.5; scale: 1; } 100% { opacity: 1; scale: 1.2; } }
+
+/* Layer 6: Vignette Strong (Fokus Tengah) */
+.bgVignetteStrong {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: radial-gradient(circle at center, transparent 30%, #000 95%);
+  z-index: 2;
+}
+/* ================================================= */
+
+
+/* === CONTAINER & HEADER === */
+.container { width: 90%; max-width: 1300px; margin: 0 auto; position: relative; z-index: 5; }
+.header { margin-bottom: 120px; text-align: center; }
+.subtitle { 
+  font-family: monospace; color: var(--primary-color); letter-spacing: 3px; margin-bottom: 15px; 
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.title { 
+  font-size: 6rem; font-weight: 900; line-height: 0.9; letter-spacing: -3px; 
+  text-shadow: 0 0 40px rgba(204, 255, 0, 0.4); /* Glow lebih kuat */
+}
+.hollow { 
+  color: transparent; -webkit-text-stroke: 2px #fff; 
+  font-family: 'Space Grotesk', sans-serif; position: relative;
+}
+
+/* === PROJECT LIST (SAMA KAYAK SEBELUMNYA KARENA UDH MANTAP) === */
+.projectList { display: flex; flex-direction: column; gap: 180px; }
+.projectItem { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center; }
+.projectItem:nth-child(even) { direction: rtl; }
+.projectItem:nth-child(even) .infoCol { direction: ltr; }
+
+/* INFO COL */
+.idNumber {
+  font-family: monospace; font-size: 1.2rem; color: var(--primary-color); font-weight: bold;
+  background: rgba(204, 255, 0, 0.1); padding: 5px 15px; border-radius: 4px; display: inline-block;
+  margin-bottom: 25px; border: 1px solid rgba(204, 255, 0, 0.3); box-shadow: 0 0 10px rgba(204,255,0,0.2);
+}
+.projectTitle {
+  font-size: 4rem; font-weight: 900; line-height: 1; margin-bottom: 25px; text-transform: uppercase;
+  color: #fff;
+}
+.projectDesc { font-size: 1.2rem; color: #ccc; line-height: 1.7; margin-bottom: 35px; max-width: 95%; }
+.techStack { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 45px; }
+.techTag {
+  padding: 8px 22px; border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.15); background: rgba(0,0,0,0.7); /* Lebih gelap biar kontras sama background rame */
+  font-size: 0.8rem; color: #fff; font-family: monospace; letter-spacing: 1px; transition: all 0.3s;
+}
+.techTag:hover { border-color: var(--primary-color); color: var(--primary-color); box-shadow: 0 0 15px rgba(204,255,0,0.3); background: #000; }
+
+/* BUTTONS */
+.actions { display: flex; gap: 25px; }
+.btnPrimary, .btnGhost {
+  padding: 18px 40px; font-weight: 800; display: flex; align-items: center; gap: 12px;
+  font-size: 0.9rem; letter-spacing: 1px; transition: all 0.3s;
+  clip-path: polygon(0 0, 100% 0, 100% 75%, 92% 100%, 0 100%);
+}
+.btnPrimary { background: var(--primary-color); color: #000; border: none; }
+.btnPrimary:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(204, 255, 0, 0.5); }
+.btnGhost { border: 1px solid rgba(255,255,255,0.3); color: #fff; background: rgba(0,0,0,0.5); }
+.btnGhost:hover { border-color: var(--primary-color); color: var(--primary-color); background: rgba(204,255,0,0.1); }
+
+/* === IMAGE PORTAL (SAMA KARENA UDH MANTAP) === */
+.imageCol { perspective: 1000px; }
+.portalFrame {
+  position: relative; padding: 5px;
+  background: linear-gradient(45deg, rgba(204,255,0,0.2), rgba(255,255,255,0.1)); /* Gradient border lebih tegas */
+  border-radius: 6px; transition: transform 0.5s ease, box-shadow 0.5s ease;
+  box-shadow: 0 0 50px -10px rgba(204, 255, 0, 0.2);
+}
+.projectItem:hover .portalFrame {
+  transform: translateY(-10px) rotateX(3deg) scale(1.02);
+  box-shadow: 0 30px 70px -10px rgba(204, 255, 0, 0.3);
+}
+.imageContainer { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; border-radius: 4px; background: #050505; }
+.projectImg { width: 105%; height: 105%; object-fit: cover; transition: transform 0.5s ease; filter: saturate(0.8) contrast(1.1); }
+.projectItem:hover .projectImg { transform: scale(1.05); filter: saturate(1) contrast(1.2); }
+.glassOverlay {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: 
+    radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.2), transparent 50%),
+    repeating-linear-gradient(transparent 0px, transparent 2px, rgba(0,0,0,0.3) 3px);
+  pointer-events: none; mix-blend-mode: overlay; z-index: 2;
+}
+.frameDecorTop {
+  position: absolute; top: -25px; left: 0; width: 100%;
+  display: flex; justify-content: flex-end; align-items: center; gap: 8px;
+  font-family: monospace; font-size: 0.7rem; color: var(--primary-color); opacity: 0.9;
+}
+.recDot { width: 8px; height: 8px; background: var(--primary-color); border-radius: 50%; animation: blink 1s infinite; box-shadow: 0 0 8px var(--primary-color); }
+
+/* FOOTER */
+.moreWork { margin-top: 180px; display: flex; align-items: center; gap: 30px; justify-content: center; }
+.line { width: 150px; height: 1px; background: linear-gradient(90deg, transparent, #333, transparent); }
+.moreBtn { color: #fff; font-family: monospace; letter-spacing: 3px; font-weight: bold; transition: all 0.3s; }
+.moreBtn:hover { color: var(--primary-color); text-shadow: 0 0 15px var(--primary-color); }
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+  .projectItem { grid-template-columns: 1fr; gap: 50px; text-align: center; }
+  .projectItem:nth-child(even) { direction: ltr; }
+  .infoCol { align-items: center; }
+  .projectTitle { font-size: 3rem; }
+  .techStack, .actions { justify-content: center; }
+  .title { font-size: 4rem; }
+}

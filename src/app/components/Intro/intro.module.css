@@ -1,0 +1,188 @@
+.introContainer {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  z-index: 9999;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- TIRAI --- */
+.curtainTop, .curtainBottom {
+  position: absolute; left: 0; width: 100%; height: 50.5%;
+  background-color: #080808; 
+  z-index: 2;
+}
+.curtainTop { top: 0; border-bottom: 1px solid #333; }
+.curtainBottom { bottom: 0; border-top: 1px solid #333; }
+
+/* --- FLASH --- */
+.flashOverlay {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background-color: #fff; z-index: 5; opacity: 0; mix-blend-mode: overlay;
+}
+
+/* --- GEOMETRIC SHAPES (HOLOGRAM STYLE) --- */
+.shapesContainer {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 2; /* Di atas tirai, di belakang text */
+  opacity: 0;
+  overflow: hidden;
+  perspective: 1000px;
+}
+
+.shape {
+  position: absolute;
+  /* OUTLINE BOLD & NEON */
+  border: 1.5px solid rgba(204, 255, 0, 0.4); 
+  /* GLOW */
+  box-shadow: 0 0 20px rgba(204, 255, 0, 0.15), inset 0 0 20px rgba(204, 255, 0, 0.05);
+  /* GLASS EFFECT */
+  background: rgba(204, 255, 0, 0.02); 
+  backdrop-filter: blur(3px); 
+  transition: all 0.5s ease;
+}
+
+/* Keyframes */
+@keyframes floatDynamic {
+  0% { transform: translateY(0) rotate(0deg) scale(1); }
+  33% { transform: translateY(-30px) rotate(15deg) scale(1.05); }
+  66% { transform: translateY(10px) rotate(-5deg) scale(0.95); }
+  100% { transform: translateY(0) rotate(0deg) scale(1); }
+}
+
+@keyframes floatCircle {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(20px, -30px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Box 1 (Besar Kiri) */
+.box1 {
+  width: 180px; height: 180px;
+  top: 15%; left: 10%;
+  border-radius: 12px;
+  animation: floatDynamic 8s ease-in-out infinite;
+}
+
+/* Box 2 (Kecil Kanan Bawah) */
+.box2 {
+  width: 80px; height: 80px;
+  bottom: 25%; right: 15%;
+  border-radius: 8px;
+  border-color: rgba(255, 255, 255, 0.3);
+  animation: floatDynamic 10s ease-in-out infinite reverse;
+}
+
+/* Circle (Kanan Atas) */
+.circle {
+  width: 140px; height: 140px;
+  top: 20%; right: 25%;
+  border-radius: 50%;
+  border: 1px solid rgba(204, 255, 0, 0.3);
+  box-shadow: 0 0 30px rgba(204, 255, 0, 0.1);
+  animation: floatCircle 9s ease-in-out infinite;
+}
+
+/* Triangle (Kiri Bawah) */
+.triangle1 {
+  width: 120px; height: 120px;
+  bottom: 20%; left: 25%;
+  background-color: rgba(204, 255, 0, 0.3); /* Solid transparan */
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  opacity: 0.3;
+  animation: floatDynamic 12s ease-in-out infinite 1s;
+}
+
+/* --- TEXT CONTENT --- */
+.centerContent {
+  position: relative; z-index: 3;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 15px;
+}
+
+.maskWrapper { overflow: hidden; position: relative; }
+
+.nameText {
+  font-size: 4rem; 
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  transform: translateY(110%);
+}
+
+.jobText {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--primary-color);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  transform: translateY(110%);
+}
+
+/* --- COUNTER --- */
+.counterWrapper {
+  position: absolute;
+  bottom: 40px; right: 40px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.loadingBar {
+  width: 100px; height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.loadingBar::after {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: var(--primary-color);
+  transform: translateX(-100%);
+  animation: loadLine 2.5s ease-in-out forwards;
+}
+
+@keyframes loadLine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(0%); }
+}
+
+.counterText {
+  font-family: 'Space Grotesk', sans-serif;
+  color: #fff;
+  display: flex;
+  align-items: baseline;
+}
+
+.counterNum {
+  font-size: 1.5rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.counterSymbol {
+  font-size: 0.8rem;
+  color: var(--primary-color);
+  margin-left: 2px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .nameText { font-size: 2.5rem; }
+  .box1 { width: 100px; height: 100px; left: 5%; }
+  .circle { width: 80px; height: 80px; right: 10%; top: 15%; }
+  .box2 { display: none; }
+  .counterWrapper { bottom: 20px; right: 20px; }
+}
